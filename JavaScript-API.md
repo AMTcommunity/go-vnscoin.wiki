@@ -201,7 +201,7 @@ var balance = new BigNumber('13124.234435346456466666457455567456');
   * [net](#web3net)
     * [listening/getListening](#web3netlistening)
     * [peerCount/getPeerCount](#web3netpeercount)
-  * [eth](#web3vns)
+  * [vns](#web3vns)
     * [defaultAccount](#web3vnsdefaultaccount)
     * [defaultBlock](#web3vnsdefaultblock)
     * [syncing/getSyncing](#web3vnssyncing)
@@ -1037,7 +1037,7 @@ console.log(number); // 150
  ```js
  // compiled solidity source code using https://github.com/AMTCOIN/remix-ide-vns/tree/dev
 var code = "603d80600c6000396000f3007c01000000000000000000000000000000000000000000000000000000006000350463c6888fa18114602d57005b6007600435028060005260206000f3";
- web3.vns.sendTransaction({from:web3vns.coinbase,data: code}, function(err, transactionHash) {
+ web3.vns.sendTransaction({from:web3.vns.coinbase,data: code}, function(err, transactionHash) {
   if (!err)
     console.log(transactionHash); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
 });
@@ -1077,7 +1077,11 @@ const serializedTx = tx.serialize();
     console.log(hash); // "0xda040bc8fcd2b5a8ed32d7a8235535f49c00b8a1d8fb7bf48b4b86ef3aa4427c"
 });
 ```
-```get privateKey by keythereum
+```
+/*
+    get privateKey by keythereum
+
+*/
 const keythereum = require("keythereum");
 
 //choose the folder where the keystore folder store in
