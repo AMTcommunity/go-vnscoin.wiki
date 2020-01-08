@@ -91,7 +91,7 @@ extra management API namespaces:
 | [nodeInfo](#admin_nodeinfo)  | [cpuProfile](#debug_cpuProfile)                   | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [status](#txpool_status)   |
 | [peers](#admin_peers)        | [dumpBlock](#debug_dumpblock)                     | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     |                            |
 | [setSolc](#admin_setcolc)    | [gcStats](#debug_gcStats)                         | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       |                            |
-| [startRPC](#admin_startrpc)  | [getBlockRlp](#debug_getblockrlp)                 | [setEtherbase](#miner_setetherbase) | [unlockAccount](#personal_unlockaccount) |                            |
+| [startRPC](#admin_startrpc)  | [getBlockRlp](#debug_getblockrlp)                 | [setVnserbase](#miner_setVnserbase) | [unlockAccount](#personal_unlockaccount) |                            |
 | [startWS](#admin_startws)    | [goTrace](#debug_goTrace)                         |                                     | [sendTransaction](#personal_sendtransaction) |                        |
 | [stopRPC](#admin_stoprpc)    | [memStats](#debug_memStats)                       |                                     | [sign](#personal_sign)                   |                            |
 | [stopWS](#admin_stopws)      | [seedHash](#debug_seedhash)[sign](#personal_sign)|                                      |                                          |                            |
@@ -137,7 +137,7 @@ for tracking or some error occurred.
 #### Example
 
 ```javascript
-> admin.addPeer("enode://a979fb575495b8d6db44f750317d0f4622bf4c2aa3365d6af7c284339968eef29b69ad0dce72a4d8db5ebb4968de0e3bec910127f134779fbcb0cb6d3331163c@52.16.188.185:30303")
+> admin.addPeer("enode://a979fb575495b8d6db44f750317d0f4622bf4c2aa3365d6af7c284339968eef29b69ad0dce72a4d8db5ebb4968de0e3bec910127f134779fbcb0cb6d3331163c@52.16.188.185:30322")
 true
 ```
 
@@ -177,20 +177,33 @@ participant of the P2P overlay protocol, as well as specialized information adde
 ```javascript
 > admin.nodeInfo
 {
-  enode: "enode://44826a5d6a55f88a18298bca4773fca5749cdc3a5c9f308aa7d810e9b31123f3e7c5fba0b1d70aac5308426f47df2a128a6747040a3815cc7dd7167d03be320d@[::]:30303",
-  id: "44826a5d6a55f88a18298bca4773fca5749cdc3a5c9f308aa7d810e9b31123f3e7c5fba0b1d70aac5308426f47df2a128a6747040a3815cc7dd7167d03be320d",
+  enode: "enode://83149db1a037173fa7e601e248d09c9e03d6bbb82f15627f8945bbd3f130e7e2e1f191c605f4601e7451d4405d671cbcecbbc3aceba7667500e6c733a0950825@[::]:30322",
+  id: "83149db1a037173fa7e601e248d09c9e03d6bbb82f15627f8945bbd3f130e7e2e1f191c605f4601e7451d4405d671cbcecbbc3aceba7667500e6c733a0950825",
   ip: "::",
-  listenAddr: "[::]:30303",
+  listenAddr: "[::]:30322",
   name: "Gvns/v2.0.1-unstable-425c18d3/linux-amd64/go1.9.3",
   ports: {
-    discovery: 30303,
-    listener: 30303
+    discovery: 30322,
+    listener: 30322
   },
   protocols: {
     vns: {
-      difficulty: 17334254859343145000,
-      genesis: "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
-      head: "0xb83f73fbe6220c111136aefd27b160bf4a34085c65ba89f24246b3162257c36a",
+      config: {
+        byzantiumBlock: 0,
+        chainId: 2018,
+        daoForkBlock: 0,
+        diffAdjustBlock: 1051000,
+        diffExtBlock: 2447818,
+        eip150Block: 0,
+        eip150Hash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+        eip155Block: 0,
+        eip158Block: 0,
+        homesteadBlock: 0,
+        vnsash: {}
+      },
+      difficulty: 376200768897160,
+      genesis: "0x4bc194a43c10bc0f84721eeeaa5c16205545a1345e6bf047f51f873d394e0490",
+      head: "0x06dd82dfb50fc1a323b9184811022ee524cf0b9e53b6e5a5ad2f6bde9aa1aec7",
       network: 1314595
     }
   }
@@ -220,7 +233,7 @@ protocols (e.g. `vns`, `les`, `shh`, `bzz`).
     name: "Gvns/v2.0.1-unstable-425c18d3/linux-amd64/go1.9.3",
     network: {
       localAddress: "192.168.0.104:51068",
-      remoteAddress: "71.62.31.72:30303"
+      remoteAddress: "71.62.31.72:30322"
     },
     protocols: {
       vns: {
@@ -235,7 +248,7 @@ protocols (e.g. `vns`, `les`, `shh`, `bzz`).
     name: "Gvns/v2.0.1-unstable-425c18d3/linux-amd64/go1.9.3",
     network: {
       localAddress: "192.168.0.104:55968",
-      remoteAddress: "121.196.232.205:30303"
+      remoteAddress: "121.196.232.205:30322"
     },
     protocols: {
       vns: {
@@ -908,15 +921,15 @@ Stop the CPU mining operation.
 | RPC     | `{"method": "miner_stop", "params": []}`     |
 
 
-### miner_setEtherBase
+### miner_setVnserBase
 
-Sets the etherbase, where mining rewards will go. 
+Sets the vnserbase, where mining rewards will go. 
 
 | Client  | Method invocation                                           |
 |:-------:|-------------------------------------------------------------|
-| Go      | `miner.SetEtherbase(common.Address) bool`                   |
-| Console | `miner.setEtherbase(address)`                               |
-| RPC     | `{"method": "miner_setEtherbase", "params": [address]}`     |
+| Go      | `miner.SetVnserbase(common.Address) bool`                   |
+| Console | `miner.setVnserbase(address)`                               |
+| RPC     | `{"method": "miner_setVnserbase", "params": [address]}`     |
 
 
 ## Personal
@@ -1053,7 +1066,7 @@ The transaction is the same argument as for `vns_sendTransaction` and contains t
 #### Examples
 
 ``` javascript
-> var tx = {from: "0x391694e7e0b0cce554cb130d723a9d27458f9298", to: "0xafa3f8684e54059998bc3a7b0d2b0da075154d66", value: web3.toWei(1.23, "ether")}
+> var tx = {from: "0x391694e7e0b0cce554cb130d723a9d27458f9298", to: "0xafa3f8684e54059998bc3a7b0d2b0da075154d66", value: web3.toWei(1.23)}
 undefined
 > personal.sendTransaction(tx, "passphrase")
 0x8474441674cdd47b35b875fd1a530b800b51a5264b9975fb21129eeb8c18582f
