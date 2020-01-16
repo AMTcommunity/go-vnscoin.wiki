@@ -32,6 +32,7 @@ protocol upgrades are immediately available. The `alloc` section pre-funds accou
     "eip158Block": 0,
     "byzantiumBlock": 0,
     "vnsash": {},
+  },
   "nonce": "0x0",
   "timestamp": "0x00",
   "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -88,7 +89,7 @@ the data directory of your private network separated, so do also specify a custo
 `--datadir` flag.
 
 ```text
-$ ./gvns --datadir path/to/custom/data/folder --networkid 7200 --bootnodes <bootnode-enode-url-from-above>
+$ ./gvns --datadir path/to/custom/data/folder --networkid 720 --bootnodes <bootnode-enode-url-from-above>
 ```
 
 Since your network will be completely cut off from the main and test networks, you'll also
