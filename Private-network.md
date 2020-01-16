@@ -31,10 +31,7 @@ protocol upgrades are immediately available. The `alloc` section pre-funds accou
     "eip155Block": 0,
     "eip158Block": 0,
     "byzantiumBlock": 0,
-    "vnsash": {
-            "7df9a875a174b3bc565e6424a0050ebc1b2d1d82": { "balance": "300000" },
-            "f41c74c9ae680c1aa78f42e5647a62f353b7bdde": { "balance": "400000" }
-  },
+    "vnsash": {},
   "nonce": "0x0",
   "timestamp": "0x00",
   "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -42,7 +39,10 @@ protocol upgrades are immediately available. The `alloc` section pre-funds accou
   "difficulty": "0x190",
   "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
   "coinbase": "0x0000000000000000000000000000000000000000",
-  "alloc": {},
+  "alloc": {
+          "7df9a875a174b3bc565e6424a0050ebc1b2d1d82": { "balance": "300000" },
+          "f41c74c9ae680c1aa78f42e5647a62f353b7bdde": { "balance": "400000" }
+  },           
   "number": "0x0",
   "gasUsed": "0x0",
   "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
