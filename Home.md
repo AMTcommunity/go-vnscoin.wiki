@@ -11,5 +11,6 @@ Main entry points:
 * [JavaScript Console](https://github.com/AMTcommunity/go-vnscoin/wiki/JavaScript-Console)
 * [JavaScript API](https://github.com/AMTcommunity/go-vnscoin/wiki/JavaScript-API)
 * [Vnschain JSON RPC](https://github.com/AMTcommunity/go-vnscoin/wiki/JSON-RPC)
+* [Private-network](https://github.com/AMTcommunity/go-vnscoin/wiki/Private-network)
 
 Sidebar lists all pages.
