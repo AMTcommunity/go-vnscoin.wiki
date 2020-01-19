@@ -23,15 +23,15 @@
       
       - [web3.isConnected](#web3isconnected)
         - [Parameters](#parameters)
-        - [Returns](#returns-5)
-        - [Example](#example-5)
+        - [Returns](#returns-4)
+        - [Example](#example-4)
       - [web3.setProvider](#web3setprovider)
         - [Parameters](#parameters-1)
+        - [Returns](#returns-5)
+        - [Example](#example-5)
+      - [web3.currentProvider](#web3currentprovider)
         - [Returns](#returns-6)
         - [Example](#example-6)
-      - [web3.currentProvider](#web3currentprovider)
-        - [Returns](#returns-7)
-        - [Example](#example-7)
       - [web3.reset](#web3reset)
         - [Parameters](#parameters-2)
       - [web3.toHex](#web3tohex)
@@ -45,28 +45,28 @@
         - [Parameters](#parameters-6)
  
     - [web3.vns](#web3vns)
-        - [Example](#example-9)
+        - [Example](#example-7)
       - [web3.vns.defaultAccount](#web3vnsdefaultaccount)
       - [web3.vns.syncing](#web3vnssyncing)
         - [Returns](#returns-9)
       - [web3.vns.coinbase](#web3vnscoinbase)
         - [Returns](#returns-10)
-        - [Example](#example-10)
+        - [Example](#example-8)
       - [web3.vns.mining](#web3vnsmining)
         - [Returns](#returns-11)
-        - [Example](#example-11)
+        - [Example](#example-9)
       - [web3.vns.hashrate](#web3vnshashrate)
         - [Returns](#returns-12)
-        - [Example](#example-12)
+        - [Example](#example-10)
       - [web3.vns.gasPrice](#web3vnsgasprice)
         - [Returns](#returns-13)
-        - [Example](#example-13)
+        - [Example](#example-11)
       - [web3.vns.accounts](#web3vnsaccounts)
         - [Returns](#returns-14)
-        - [Example](#example-14)
+        - [Example](#example-12)
       - [web3.vns.blockNumber](#web3vnsblocknumber)
         - [Returns](#returns-15)
-        - [Example](#example-15)
+        - [Example](#example-13)
       - [web3.vns.register](#web3vnsregister)
         - [Parameters](#parameters-7)
       - [web3.vns.getBalance](#web3vnsgetbalance)
@@ -85,15 +85,65 @@
         - [Parameters](#parameters-14)
       - [web3.vns.filter](#web3vnsfilter)
         - [Parameters](#parameters-15)
-        - [Example](#example-16)
+        - [Example](#example-14)
       - [Contract Methods](#contract-methods)
         - [Parameters](#parameters-16)
         - [Parameters](#parameters-17)
         - [Parameters](#parameters-18)
+    - [personal](#personal)
+        - [personal.newAccount](#personalnewAccount)
+             - [Parameters](#parameters-19)
+             - [Returns](#returns-16)
+             - [Example](#example-15)
+        - [personal.listAccounts](#personallistAccounts)
+        - [personal.getListAccounts](#personalgetListAccounts)
+             - [Returns](#returns-17)
+             - [Example](#example-16)
+        - [personal.listWallets](#personallistWallets)
+        - [personal.getListWallets](#personalgetListWallets)
+             - [Returns](#returns-18)
+             - [Example](#example-17)
+        - [personal.unlockAccount](#personalunlockAccount)
+             - [Parameters](#parameters-20)
+             - [Returns](#returns-19)
+             - [Example](#example-18)
+        - [personal.lockAccount](#personallockAccount)
+             - [Parameters](#parameters-21)
+             - [Returns](#returns-20)
+             - [Example](#example-19)
+        - [personal.importRawKey](#personalimportRawKey)
+             - [Parameters](#parameters-23)
+             - [Returns](#returns-22)
+             - [Example](#example-21)
+        - [personal.sendTransaction](#personalsendTransaction)
+             - [Parameters](#parameters-23)
+             - [Returns](#returns-22)
+             - [Example](#example-21)
+        
+        - [personal.sign](#personalsign)
+             - [Parameters](#parameters-24)
+             - [Returns](#returns-23)
+             - [Example](#example-22)
+        
+        - [personal.signTransaction](#personalsignTransaction)
+             - [Parameters](#parameters-25)
+             - [Returns](#returns-24)
+             - [Example](#example-23)
+        
+        - [personal.ecRecover](#personalecRecover)
+             - [Parameters](#parameters-26)
+             - [Returns](#returns-25)
+             - [Example](#example-24)
+        
+        - [personal.openWallet](#personalopenWallet)
+             - [Parameters](#parameters-27)
+             - [Returns](#returns-26)
+             - [Example](#example-25) 
+                                                                                                                                                                     
     - [web3.shh](#web3shh)
-        - [Example](#example-17)
+        - [Example](#example-26)
       - [web3.shh.filter](#web3shhfilter)
-        - [Parameters](#parameters-26)
+        - [Parameters](#parameters-28)
       - [web3.vns.iban.fromAddress](#web3vnsibanfromaddress)
       - [web3.vns.iban.fromBban](#web3vnsibanfrombban)
       - [web3.vns.iban.createIndirect](#web3vnsibancreateindirect)
@@ -1029,7 +1079,7 @@ console.log(number); // 150
   - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in wei, defaults to the mean network gas price.
   - `data`: `String` - (optional) Either a [byte string](https://github.com/AMTcommunity/go-vnscoin/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
   - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
-2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+ 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
  If the transaction was a contract creation use [web3.vns.getTransactionReceipt()](#web3vnsgettransactionreceipt) to get the contract address, after the transaction was mined.
@@ -1462,6 +1512,236 @@ events.stopWatching();
  see [namereg](https://github.com/ethereum/web3.js/blob/master/example/namereg.html) example.
 
  ***
+
+ ### personal
+ ***
+  #### personal.newAccount
+      personal.newAccount(password, [callback])
+  * Note:Never call this function over a unsecured Websocket or HTTP provider, as your password will be send in plain text!
+  ##### Parameters
+  1. `String` - The password to encrypt this account with.
+ 
+  ##### Returns
+  `Promise` - returns `String`: The address of the newly created account.
+  ##### Example
+  ```javascript console
+    > personal.newAccount('your password')
+    "0x2357f5658332c4e54a4ab52d2e8020bf098e8c18"
+ ```
+ ***
+#### personal.listAccounts
+     personal.listAccounts
+#### personal.getListAccounts 
+     personal.getListAccounts()    
+ ##### Returns
+ `Aarry` -  Returns all the vnscoin account addresses of all keys in the key store.
+ ##### Example
+ ```js
+     > personal.listAccounts
+     ["0x5e97870f263700f46aa00d967821199b9bc5a120", "0x3d80b31a78c30fc628f20b2c89d7ddbf6e53cdc"] 
+```
+ ***
+ #### personal.listWallets
+      personal.listWallets  
+ ### personal.getListWallets
+      personal.getListWallets
+  ##### Returns
+  `Aarry` -  The accounts object  array 
+  ##### Example
+  ```js
+      > personal.listWallets
+      [{
+          accounts: [{
+              address: "0x672cb82250c5b966dc9b1d29b7cd0ce0d32dae5f",
+              url: "keystore:///usr/gvnsData/node/keystore/UTC--2019-10-17T08-29-00.322885500Z--672cb82250c5b966dc9b1d29b7cd0ce0d32dae5f"
+          }],
+          status: "Unlocked",
+          url: "keystore:///usr/gvnsData/node/keystore/UTC--2019-10-17T08-29-00.322885500Z--672cb82250c5b966dc9b1d29b7cd0ce0d32dae5f"
+      }, {
+          accounts: [{
+              address: "0x3ce193e490b7b1e45c50517a0afb1f64467b8ad2",
+              url: "keystore:///usr/gvnsData/node/keystore/UTC--2019-10-17T08-29-17.473785100Z--3ce193e490b7b1e45c50517a0afb1f64467b8ad2"
+          }],
+          status: "Unlocked",
+          url: "keystore:///usr/gvnsData/node/keystore/UTC--2019-10-17T08-29-17.473785100Z--3ce193e490b7b1e45c50517a0afb1f64467b8ad2"
+      }] 
+ ```
+
+ ***
+   #### personal.lockAccount
+       personal.lockAccount(address)
+ Removes the private key with given address from memory. The account can no longer be used to send transactions.
+   ##### Parameters 
+   1. `String` - the address you plan to lock 
+   
+   ##### Returns
+   `Bool` - returns `true` or `false`
+   ##### Example
+ ```js
+     > personal.lockAccount("0x2357f5658332c4e54a4ab52d2e8020bf098e8c18")
+     True
+  ```
+ ***
+   #### personal.unlockAccount
+       personal.unlockAccount(address, passphrase, duration)
+Decrypts the key with the given address from the key store.Both passphrase and unlock duration are optional when using the JavaScript console. If the passphrase is not supplied as an argument, the console will prompt for the passphrase interactively.
+The unencrypted key will be held in memory until the unlock duration expires. If the unlock duration defaults to 300 seconds. An explicit duration of zero seconds unlocks the key until geth exits.
+   ##### Parameters 
+- `String` - the given address you plan to unlock
+- `String` - (optional) The passphrase to encrypt this account with.
+- `Number` - (optional) Unlock effective time
+
+   ##### Returns
+   `Bool` - returns `true` or `false`
+   ##### Example
+ ```js
+     > personal.unlockAccount("0x5e97870f263700f46aa00d967821199b9bc5a120")
+     Unlock account 0x5e97870f263700f46aa00d967821199b9bc5a120
+     Passphrase: 
+     true
+  ```
+Supplying the passphrase and unlock duration as arguments:
+```js
+> personal.unlockAccount("0x5e97870f263700f46aa00d967821199b9bc5a120", "foo", 30)
+true
+```
+If you want to type in the passphrase and stil override the default unlock duration, pass null as the passphrase.
+```js
+> personal.unlockAccount("0x5e97870f263700f46aa00d967821199b9bc5a120", null, 30)
+Unlock account 0x5e97870f263700f46aa00d967821199b9bc5a120
+Passphrase: 
+true
+```
+***
+   #### personal.importRawKey
+       personal.importRawKey(keydata, passphrase)
+ Imports the given unencrypted private key (hex string) into the key store, encrypting it with the passphrase.
+ Returns the address of the new account.
+   ##### Parameters 
+   1. `String` - the given unencrypted private key (hex string) 
+   2. `String` - The passphrase to encrypt this account with.
+   ##### Returns
+   `Promise` - returns `String`: The address of the given private key.
+   ##### Example
+```js
+     > personal.importRawKey('eab5f123456bc3e6016f50aa78d58609d0123456f8f90895e9b566a47b123456', `xxx`)
+     "0x2357f5658332c4e54a4ab52d2e8020bf098e8c18"
+```
+ ***
+   #### personal.sendTransaction
+       personal.sendTransaction(tx, passphrase)
+Validate the given passphrase and submit transaction.
+   ##### Parameters 
+   1. `Object` - Unsigned transaction data
+   2. `String` - The passphrase to encrypt this account with.
+   ##### Returns
+   `String` - The transaction hash.
+   ##### Example
+ ```js
+     > var tx = {from: "0x391694e7e0b0cce554cb130d723a9d27458f9298", to: "0xafa3f8684e54059998bc3a7b0d2b0da075154d66", value: web3.toWei(1.23, "vnser")}
+     undefined
+     > personal.sendTransaction(tx, "passphrase")
+     0x8474441674cdd47b35b875fd1a530b800b51a5264b9975fb21129eeb8c18582f
+  ```
+ ***
+   #### personal.sign
+       personal.sign(message, account, [password])
+ The sign method calculates an Vnscoin specific signature with: sign(keccack256("\x19Vnscoin Signed Message:\n" + len(message) + message))).
+   ##### Parameters 
+   1. `String` -  The message you want to sign
+   2. `String` - The account address you used to sign
+   3. `String` - The passphrase to encrypt this account with.
+   ##### Returns
+   `String` - The signed data.
+   ##### Example
+ ```js
+     > personal.sign("0xdeadbeaf", "0x9b2055d370f73ec7d8a03e965129118dc8f5bf83", "")
+     "0xa3f20717a250c2b0b729b7e5becbff67fdaef7e0699da4de7ca5895b02a170a12d887fd3b17bfdce3481f10bea41f45ba9f709d39ce8325427b57afcfc994cee1b"
+ ```
+ *** 
+#### personal.signTransaction
+     web3.vns.sendTransaction(transactionObject ,passphrase,[,method signature] [, callback])
+ Sends a transaction to the network.
+ ##### Parameters
+ 1. `Object` - The transaction object to send:
+  - `from`: `String` - The address for the sending account. Uses the [web3.vns.defaultAccount](#web3vnsdefaultaccount) property, if not specified.
+  - `to`: `String` - (optional) The destination address of the message, left undefined for a contract-creation transaction.
+  - `value`: `Number|String|BigNumber` - (optional) The value transferred for the transaction in Wei, also the endowment if it's a contract-creation transaction.
+  - `gas`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The amount of gas to use for the transaction (unused gas is refunded).
+  - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in wei, defaults to the mean network gas price.
+  - `data`: `String` - (optional) Either a [byte string](https://github.com/AMTcommunity/go-vnscoin/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
+  - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
+ 2. `String`: The passphrase to decrypt key.
+ 3. `String` - (optional) The method signature, if present, is to aid decoding the calldata. Should consist of methodname(paramtype,...), e.g. transfer(address,uint256)
+ ##### Returns
+    signed transaction in RLP encoded form [data].
+ 
+ ##### Example
+ Sample call
+ ```js
+ // javaScript console
+ > params={from:"0x672cb82250c5b966dc9b1d29b7cd0ce0d32dae5f",to:"0x258c7031c6edd49084c76504138687792e7935e8",value:web3.toWei(1),gas:"0xdbba0",nonce:"0xcf",input:"0x2018",gasPrice:"0xba43b7400"};
+ > personal.signTransaction(params,"passphrase");
+
+ {
+   raw: "0xf87281cf850ba43b7400830dbba094258c7031c6edd49084c76504138687792e7935e8880de0b6b3a7640000822018820fe8a07b2e262f0ec673a76db030627038608eb4c20e1e7c13441955e43959b905a783a003bd115d5d231c706d9770cc6294c01beaca65b1e7e10b9af74e83f3b2951f9c",
+   tx: {
+     gas: "0xdbba0",
+     gasPrice: "0xba43b7400",
+     hash: "0xb8e65e83353609e261065a1c38ee6d4c2e832bd764243270a493c3cf9d4d0a9b",
+     input: "0x2018",
+     nonce: "0xcf",
+     r: "0x7b2e262f0ec673a76db030627038608eb4c20e1e7c13441955e43959b905a783",
+     s: "0x3bd115d5d231c706d9770cc6294c01beaca65b1e7e10b9af74e83f3b2951f9c",
+     to: "0x258c7031c6edd49084c76504138687792e7935e8",
+     v: "0xfe8",
+     value: "0xde0b6b3a7640000"
+   }
+ }
+```
+Sample call with ABI-data
+```js
+ > params={from:"0x672cb82250c5b966dc9b1d29b7cd0ce0d32dae5f",to:"0xa5c46f2c099b381434ef4b922d15ebaa00ffac30",value:"0x00",gas:"0x2dc6c0",nonce:"0xcf",data:"0xa9059cbb00000000000000000000000088e4fc3c33a0487a108b2c824d5143e196b14b130000000000000000000000000000000000000000000000000000000000002710",gasPrice:"0xba43b7400"}
+ > method="transfer(address,uint256)"
+ > personal.signTransaction(params,"passphrase",method)
+
+ {
+   raw: "0xf8ad81cf850ba43b7400832dc6c094a5c46f2c099b381434ef4b922d15ebaa00ffac3080b844a9059cbb00000000000000000000000088e4fc3c33a0487a108b2c824d5143e196b14b130000000000000000000000000000000000000000000000000000000000002710820fe7a01ffeb7ff8d613425770eed6dfcaea0bcf5dedd718a95d10aa3752b0178280615a04eab5cb1f98cd07050f8efe2889f9e1b048c654332e699dd0b9acd6eae0301dd",
+   tx: {
+     gas: "0x2dc6c0",
+     gasPrice: "0xba43b7400",
+     hash: "0xadcf52b607639d63861e7b91eb534480c916b8a8fe580da5763d5083047b0b14",
+     input: "0xa9059cbb00000000000000000000000088e4fc3c33a0487a108b2c824d5143e196b14b130000000000000000000000000000000000000000000000000000000000002710",
+     nonce: "0xcf",
+     r: "0x1ffeb7ff8d613425770eed6dfcaea0bcf5dedd718a95d10aa3752b0178280615",
+     s: "0x4eab5cb1f98cd07050f8efe2889f9e1b048c654332e699dd0b9acd6eae0301dd",
+     to: "0xa5c46f2c099b381434ef4b922d15ebaa00ffac30",
+     v: "0xfe7",
+     value: "0x0"
+   }
+ }
+```
+
+ ***
+ #### personal.ecRecover
+       personal.ecRecover(message, signature)
+ ecRecover returns the address associated with the private key that was used to calculate the signature in personal_sign.
+   ##### Parameters 
+   1. `String` -  The original message 
+   2. `String` -  The generated signData 
+   ##### Returns
+   `String` - The account address you used to sign
+   ##### Example
+ ```js
+     > personal.sign("0xdeadbeaf", "0x9b2055d370f73ec7d8a03e965129118dc8f5bf83", "")
+     "0xa3f20717a250c2b0b729b7e5becbff67fdaef7e0699da4de7ca5895b02a170a12d887fd3b17bfdce3481f10bea41f45ba9f709d39ce8325427b57afcfc994cee1b"
+     > personal.ecRecover("0xdeadbeaf", "0xa3f20717a250c2b0b729b7e5becbff67fdaef7e0699da4de7ca5895b02a170a12d887fd3b17bfdce3481f10bea41f45ba9f709d39ce8325427b57afcfc994cee1b")
+     "0x9b2055d370f73ec7d8a03e965129118dc8f5bf83"
+ ```
+
+ 
+  ***
+
  ### web3.shh
  
  ##### Example
