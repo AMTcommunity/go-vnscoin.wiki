@@ -1660,8 +1660,8 @@ Validate the given passphrase and submit transaction.
  ```
  *** 
 #### personal.signTransaction
-     web3.vns.sendTransaction(transactionObject ,passphrase,[,method signature] [, callback])
- Sends a transaction to the network.
+     personal.signTransaction(transactionObject ,passphrase,[,method signature] [, callback])
+ sign a transaction.
  ##### Parameters
  1. `Object` - The transaction object to send:
   - `from`: `String` - The address for the sending account. Uses the [web3.vns.defaultAccount](#web3vnsdefaultaccount) property, if not specified.
