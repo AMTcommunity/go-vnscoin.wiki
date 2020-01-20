@@ -127,7 +127,7 @@
       - [web3.vns.getBlock](#web3vnsgetBlock)
         - [Parameters](#parameters-16)
         - [Returns](#returns-31)
-        - [Example](#example-32)      web3.vns.getUncle 
+        - [Example](#example-32)
       - [web3.vns.getBlockTransactionCount](#web3vnsgetblocktransactioncount)
         - [Parameters](#parameters-17)
         - [Returns](#returns-32)
@@ -151,7 +151,7 @@
       - [web3.vns.getTransactionCount](#web3vnsgettransactioncount)
         - [Parameters](#parameters-22)
         - [Returns](#returns-37)
-        - [Example](#example-38)        
+        - [Example](#example-38)       
       - [web3.vns.sendRawTransaction](#web3vnssendrawtransaction)
         - [Parameters](#parameters-23)
         - [Returns](#returns-38)
@@ -184,7 +184,15 @@
          - [Parameters](#parameters-30)
          - [Callback return](#callback-return-1)
          - [Example](#example-46)              
-      - [web3.vns.namereg](#web3vnsnamereg)        
+      - [web3.vns.namereg](#web3vnsnamereg) 
+      - [web3.vns.sign](#web3vnssign)
+        - [Parameters](#parameters-31)
+        - [Returns](#returns-44)
+        - [Example](#example-47)  
+      - [web3.vns.sendTransaction](#web3vnssendTransaction)
+        - [Parameters](#parameters-32)
+        - [Returns](#returns-45)
+        - [Example](#example-48)                    
         
     - [personal](#personal)
         - [personal.newAccount](#personalnewAccount)
@@ -1163,32 +1171,6 @@ var number = web3.vns.getTransactionCount("0x3ce193e490b7b1e45c50517a0afb1f64467
 console.log(number); // 150
 ```
  ***
- #### web3.vns.sendTransaction
-     web3.vns.sendTransaction(transactionObject [, callback])
- Sends a transaction to the network.
- ##### Parameters
- 1. `Object` - The transaction object to send:
-  - `from`: `String` - The address for the sending account. Uses the [web3.vns.defaultAccount](#web3vnsdefaultaccount) property, if not specified.
-  - `to`: `String` - (optional) The destination address of the message, left undefined for a contract-creation transaction.
-  - `value`: `Number|String|BigNumber` - (optional) The value transferred for the transaction in Wei, also the endowment if it's a contract-creation transaction.
-  - `gas`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The amount of gas to use for the transaction (unused gas is refunded).
-  - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in wei, defaults to the mean network gas price.
-  - `data`: `String` - (optional) Either a [byte string](https://github.com/AMTcommunity/go-vnscoin/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
-  - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
- 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
- ##### Returns
- `String` - The 32 Bytes transaction hash as HEX string.
- If the transaction was a contract creation use [web3.vns.getTransactionReceipt()](#web3vnsgettransactionreceipt) to get the contract address, after the transaction was mined.
- ##### Example
- ```js
- // compiled solidity source code using https://github.com/AMTCOIN/remix-ide-vns/tree/dev
-var code = "603d80600c6000396000f3007c01000000000000000000000000000000000000000000000000000000006000350463c6888fa18114602d57005b6007600435028060005260206000f3";
- web3.vns.sendTransaction({from:web3.vns.coinbase,data: code}, function(err, transactionHash) {
-  if (!err)
-    console.log(transactionHash); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
-});
-```
- ***
  #### web3.vns.sendRawTransaction
      web3.vns.sendRawTransaction(signedTransactionData [, callback])
  Sends an already signed transaction.
@@ -1240,29 +1222,6 @@ const privateKey=keyth.recover(password,keyobj);
 
 console.log(privateKey.toString('hex'));
 
-```
- ***
- #### web3.vns.sign
-     web3.vns.sign(address, dataToSign, [, callback])
- Signs data from a specific account. This account needs to be unlocked.
- ##### Parameters
- 1. `String` - Address to sign with.
-2. `String` - Data to sign.
-3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
- ##### Returns
- `String` - The signed data.
- After the hex prefix, characters correspond to ECDSA values like this:
-```
-r = signature[0:64]
-s = signature[64:128]
-v = signature[128:130]
-```
- Note that if you are using `ecrecover`, `v` will be either `"00"` or `"01"`. As a result, in order to use this value, you will have to parse it to an integer and then add `27`. This will result in either a `27` or a `28`.
- ##### Example
- ```js
-var result = web3.vns.sign("0x3ce193e490b7b1e45c50517a0afb1f64467b8ad2",
-    "0x9dd2c369a187b4e6b9c402f030e50743e619301ea62aa4c0737d4ef7e10a3d49"); // second argument is web3.sha3("xyz")
-console.log(result); // "0x8228d36d9bfaa9e442463d569c0a87965d485dad1da5c25f4e3f056c831a65a147b6fd66d4eb1a3c7684bc36298c32e2391443e4ef35a7976b32e8563347f9491c"
 ```
  ***
  #### web3.vns.call
@@ -1607,6 +1566,55 @@ events.stopWatching();
  ##### Usage
  see [namereg](https://github.com/ethereum/web3.js/blob/master/example/namereg.html) example.
 
+ ***
+ #### web3.vns.sign
+     web3.vns.sign(address, dataToSign, [, callback])
+ Signs data from a specific account. This account needs to be unlocked.
+ ##### Parameters
+ 1. `String` - Address to sign with.
+2. `String` - Data to sign.
+3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+ ##### Returns
+ `String` - The signed data.
+ After the hex prefix, characters correspond to ECDSA values like this:
+```
+r = signature[0:64]
+s = signature[64:128]
+v = signature[128:130]
+```
+ Note that if you are using `ecrecover`, `v` will be either `"00"` or `"01"`. As a result, in order to use this value, you will have to parse it to an integer and then add `27`. This will result in either a `27` or a `28`.
+ ##### Example
+ ```js
+var result = web3.vns.sign("0x3ce193e490b7b1e45c50517a0afb1f64467b8ad2",
+    "0x9dd2c369a187b4e6b9c402f030e50743e619301ea62aa4c0737d4ef7e10a3d49"); // second argument is web3.sha3("xyz")
+console.log(result); // "0x8228d36d9bfaa9e442463d569c0a87965d485dad1da5c25f4e3f056c831a65a147b6fd66d4eb1a3c7684bc36298c32e2391443e4ef35a7976b32e8563347f9491c"
+```
+ ***
+ #### web3.vns.sendTransaction
+     web3.vns.sendTransaction(transactionObject [, callback])
+ Sends a transaction to the network.
+ ##### Parameters
+ 1. `Object` - The transaction object to send:
+  - `from`: `String` - The address for the sending account. Uses the [web3.vns.defaultAccount](#web3vnsdefaultaccount) property, if not specified.
+  - `to`: `String` - (optional) The destination address of the message, left undefined for a contract-creation transaction.
+  - `value`: `Number|String|BigNumber` - (optional) The value transferred for the transaction in Wei, also the endowment if it's a contract-creation transaction.
+  - `gas`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The amount of gas to use for the transaction (unused gas is refunded).
+  - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in wei, defaults to the mean network gas price.
+  - `data`: `String` - (optional) Either a [byte string](https://github.com/AMTcommunity/go-vnscoin/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
+  - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
+ 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+ If the transaction was a contract creation use [web3.vns.getTransactionReceipt()](#web3vnsgettransactionreceipt) to get the contract address, after the transaction was mined.
+ ##### Example
+ ```js
+ // compiled solidity source code using https://github.com/AMTCOIN/remix-ide-vns/tree/dev
+var code = "603d80600c6000396000f3007c01000000000000000000000000000000000000000000000000000000006000350463c6888fa18114602d57005b6007600435028060005260206000f3";
+ web3.vns.sendTransaction({from:web3.vns.coinbase,data: code}, function(err, transactionHash) {
+  if (!err)
+    console.log(transactionHash); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
+});
+```
  ***
 
  ### personal
