@@ -34,16 +34,49 @@
         - [Example](#example-6)
       - [web3.reset](#web3reset)
         - [Parameters](#parameters-2)
-      - [web3.toHex](#web3tohex)
+        - [Returns](#returns-7)
+        - [Example](#example-7)
+      - [web3.sha3](#web3sha3)
         - [Parameters](#parameters-3)
-      - [web3.fromAscii](#web3fromascii)
+        - [Returns](#returns-8)
+        - [Example](#example-8)
+      - [web3.toHex](#web3tohex)    
         - [Parameters](#parameters-4)
-      - [web3.fromDecimal](#web3fromdecimal)
+        - [Returns](#returns-9)
+        - [Example](#example-9)
+      - [web3.toAscii](#web3toAscii)
         - [Parameters](#parameters-5)
-      - [web3.toWei](#web3towei)
-      - [web3.isAddress](#web3isaddress)
+        - [Returns](#returns-10)
+        - [Example](#example-10)
+      - [web3.fromAscii](#web3fromascii)
         - [Parameters](#parameters-6)
- 
+        - [Returns](#returns-11)
+        - [Example](#example-11)
+      - [web3.toDecimal](#web3toDecimal)
+        - [Parameters](#parameters-7)
+        - [Returns](#returns-12)
+        - [Example](#example-12)
+      - [web3.fromDecimal](#web3fromdecimal)
+        - [Parameters](#parameters-8)
+        - [Returns](#returns-13)
+        - [Example](#example-13)
+      - [web3.fromWei](#web3fromWei)
+        - [Parameters](#parameters-9)
+        - [Returns](#returns-14)
+        - [Example](#example-14)
+      - [web3.toWei](#web3towei)
+        - [Parameters](#parameters-10)
+        - [Returns](#returns-15)
+        - [Example](#example-15)      
+      - [web3.toBigNumber](#web3toBigNumber)
+        - [Parameters](#parameters-11)
+        - [Returns](#returns-16)
+        - [Example](#example-16)
+      - [web3.isAddress](#web3isaddress)
+        - [Parameters](#parameters-12)
+        - [Returns](#returns-17)
+        - [Example](#example-17)
+
     - [web3.vns](#web3vns)
         - [Example](#example-7)
       - [web3.vns.defaultAccount](#web3vnsdefaultaccount)
@@ -430,21 +463,6 @@ if(!web3.currentProvider) {web3.setProvider(new web3.providers.HttpProvider("htt
 web3.reset();
 ```
  ***
- #### web3.sha3
-     web3.sha3(string [, options])
- ##### Parameters
- 1. `String` - The string to hash using the Keccak-256 SHA3 algorithm
-1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
- ##### Returns
- `String` - The Keccak-256 SHA3 of the given data.
- ##### Example
- ```js
-var hash = web3.sha3("Some string to be hashed");
-console.log(hash); // "0xed973b234cf2238052c9ac87072c71bcf33abc1bbd721018e0cca448ef79b379"
- var hashOfHash = web3.sha3(hash, {encoding: 'hex'});
-console.log(hashOfHash); // "0x85dd39c91a64167ba20732b228251e67caed1462d4bcf036af88dc6856d0fdcc"
-```
- ***
  #### web3.toHex
      web3.toHex(mixed);
  
@@ -590,6 +608,21 @@ console.log(value.toString(10)); // '200000000000000000000001'
  ```js
 var isAddress = web3.isAddress("0x8888f1f195afa192cfee860698584c030f4c9db1");
 console.log(isAddress); // true
+```
+ ***
+ #### web3.sha3
+     web3.sha3(string [, options])
+ ##### Parameters
+ 1. `String` - The string to hash using the Keccak-256 SHA3 algorithm
+1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
+ ##### Returns
+ `String` - The Keccak-256 SHA3 of the given data.
+ ##### Example
+ ```js
+var hash = web3.sha3("Some string to be hashed");
+console.log(hash); // "0xed973b234cf2238052c9ac87072c71bcf33abc1bbd721018e0cca448ef79b379"
+ var hashOfHash = web3.sha3(hash, {encoding: 'hex'});
+console.log(hashOfHash); // "0x85dd39c91a64167ba20732b228251e67caed1462d4bcf036af88dc6856d0fdcc"
 ```
  ***
  
