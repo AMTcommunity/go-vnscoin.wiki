@@ -240,16 +240,11 @@
              - [Parameters](#parameters-40)
              - [Returns](#returns-55)
              - [Example](#example-59)
-        
-        - [personal.openWallet](#personalopenWallet)
-             - [Parameters](#parameters-41)
-             - [Returns](#returns-56)
-             - [Example](#example-60) 
                                                                                                                                                                      
     - [web3.shh](#web3shh)
-        - [Example](#example-61)
+        - [Example](#example-60)
       - [web3.shh.filter](#web3shhfilter)
-        - [Parameters](#parameters-42)
+        - [Parameters](#parameters-41)
       - [web3.vns.iban.fromAddress](#web3vnsibanfromaddress)
       - [web3.vns.iban.fromBban](#web3vnsibanfrombban)
       - [web3.vns.iban.createIndirect](#web3vnsibancreateindirect)
@@ -540,7 +535,7 @@ web3.reset();
      web3.sha3(string [, options])
  ##### Parameters
  1. `String` - The string to hash using the Keccak-256 SHA3 algorithm
-1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
+ 1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
  ##### Returns
  `String` - The Keccak-256 SHA3 of the given data.
  ##### Example
@@ -636,7 +631,7 @@ console.log(value); // "0x15"
 - `wei`
  ##### Parameters
  1. `Number|String|BigNumber` - A number or BigNumber instance.
-2. `String` - One of the above vnser units.
+ 1. `String` - One of the above vnser units.
  ##### Returns
  `String|BigNumber` - Either a number string, or a BigNumber instance, depending on the given `number` parameter.
  ##### Example
@@ -660,7 +655,7 @@ console.log(value); // "0.021"
 - `tvnser`
  ##### Parameters
  1. `Number|String|BigNumber` - A number or BigNumber instance.
-2. `String` - One of the above vnser units.
+ 1. `String` - One of the above vnser units.
  ##### Returns
  `String|BigNumber` - Either a number string, or a BigNumber instance, depending on the given `number` parameter.
  ##### Example
@@ -895,8 +890,8 @@ console.log(number); // 3270775
  Get the balance of an address at a given block.
  ##### Parameters
  1. `String` - The address to get the balance of.
-2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.vns.defaultBlock](#web3vnsdefaultblock).
-3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+ 1. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.vns.defaultBlock](#web3vnsdefaultblock).
+ 1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - A BigNumber instance of the current balance for the given address in wei.
  See the [note on BigNumber](#a-note-on-big-numbers-in-web3js).
@@ -913,9 +908,9 @@ console.log(balance.toNumber()); // 9369716680000000000
  Get the storage at a specific position of an address.
  ##### Parameters
  1. `String` - The address to get the storage from.
-2. `Number` - The index position of the storage.
-3. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.vns.defaultBlock](#web3vnsdefaultblock).
-4. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+1. `Number` - The index position of the storage.
+1. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.vns.defaultBlock](#web3vnsdefaultblock).
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The value in storage at the given position.
  ##### Example
@@ -1688,14 +1683,14 @@ var code = "603d80600c6000396000f3007c010000000000000000000000000000000000000000
      True
   ```
  ***
-   #### personal.unlockAccount
+#### personal.unlockAccount
        personal.unlockAccount(address, passphrase, duration)
 Decrypts the key with the given address from the key store.Both passphrase and unlock duration are optional when using the JavaScript console. If the passphrase is not supplied as an argument, the console will prompt for the passphrase interactively.
 The unencrypted key will be held in memory until the unlock duration expires. If the unlock duration defaults to 300 seconds. An explicit duration of zero seconds unlocks the key until geth exits.
    ##### Parameters 
-- `String` - the given address you plan to unlock
-- `String` - (optional) The passphrase to encrypt this account with.
-- `Number` - (optional) Unlock effective time
+1. `String` - the given address you plan to unlock
+2. `String` - (optional) The passphrase to encrypt this account with.
+3. `Number` - (optional) Unlock effective time
 
    ##### Returns
    `Bool` - returns `true` or `false`
@@ -1862,8 +1857,8 @@ var txHash = web3.vns.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a8
  Sends IBAN transaction from user account to destination IBAN address.
  ##### Parameters
  - `string` - address from which we want to send transaction
-- `string` - IBAN address to which we want to send transaction
-- `value` - value that we want to send in IBAN transaction
+ - `string` - IBAN address to which we want to send transaction
+ - `value` - value that we want to send in IBAN transaction
  ***
  #### web3.vns.iban
  ```js
