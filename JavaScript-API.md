@@ -78,103 +78,166 @@
         - [Example](#example-17)
 
     - [web3.vns](#web3vns)
-        - [Example](#example-7)
+        - [Example](#example-18)
       - [web3.vns.defaultAccount](#web3vnsdefaultaccount)
-      - [web3.vns.syncing](#web3vnssyncing)
-        - [Returns](#returns-9)
+        - [Returns](#returns-18)
+        - [Example](#example-19) 
+      - [web3.vns.defaultBlock](#web3vnsdefaultBlock)
+        - [Returns](#returns-19)
+        - [Example](#example-20)             
+      - [web3.vns.syncing](#web3vnssyncing) 
+        - [Returns](#returns-20)
+        - [Example](#example-21)  
+      - [web3.vns.isSyncing](#web3vnsisSyncing)
+        - [Returns](#returns-21)
+        - [Example](#example-22)  
+                  
       - [web3.vns.coinbase](#web3vnscoinbase)
-        - [Returns](#returns-10)
-        - [Example](#example-8)
+        - [Returns](#returns-22)
+        - [Example](#example-23)
       - [web3.vns.mining](#web3vnsmining)
-        - [Returns](#returns-11)
-        - [Example](#example-9)
+        - [Returns](#returns-23)
+        - [Example](#example-24)
       - [web3.vns.hashrate](#web3vnshashrate)
-        - [Returns](#returns-12)
-        - [Example](#example-10)
+        - [Returns](#returns-24)
+        - [Example](#example-25)
       - [web3.vns.gasPrice](#web3vnsgasprice)
-        - [Returns](#returns-13)
-        - [Example](#example-11)
+        - [Returns](#returns-25)
+        - [Example](#example-26)
       - [web3.vns.accounts](#web3vnsaccounts)
-        - [Returns](#returns-14)
-        - [Example](#example-12)
+        - [Returns](#returns-26)
+        - [Example](#example-27)
       - [web3.vns.blockNumber](#web3vnsblocknumber)
-        - [Returns](#returns-15)
-        - [Example](#example-13)
+        - [Returns](#returns-27)
+        - [Example](#example-28)
       - [web3.vns.register](#web3vnsregister)
-        - [Parameters](#parameters-7)
+        
       - [web3.vns.getBalance](#web3vnsgetbalance)
-        - [Parameters](#parameters-8)
-      - [web3.vns.getCode](#web3vnsgetcode)
-        - [Parameters](#parameters-9)
-      - [web3.vns.getBlockTransactionCount](#web3vnsgetblocktransactioncount)
-        - [Parameters](#parameters-10)
-        - [web3.vns.getTransaction](#web3vnsgettransaction)
-        - [Parameters](#parameters-11)
-      - [web3.vns.getTransactionCount](#web3vnsgettransactioncount)
-        - [Parameters](#parameters-12)
-      - [web3.vns.sendRawTransaction](#web3vnssendrawtransaction)
         - [Parameters](#parameters-13)
-      - [web3.vns.call](#web3vnscall)
+        - [Returns](#returns-28)
+        - [Example](#example-29) 
+      - [web3.vns.getStorageAt](#web3vnsgetStorageAt)
         - [Parameters](#parameters-14)
-      - [web3.vns.filter](#web3vnsfilter)
+        - [Returns](#returns-29)
+        - [Example](#example-30)      
+      - [web3.vns.getCode](#web3vnsgetcode)
         - [Parameters](#parameters-15)
-        - [Example](#example-14)
-      - [Contract Methods](#contract-methods)
+        - [Returns](#returns-30)
+        - [Example](#example-31) 
+      - [web3.vns.getBlock](#web3vnsgetBlock)
         - [Parameters](#parameters-16)
+        - [Returns](#returns-31)
+        - [Example](#example-32)      web3.vns.getUncle 
+      - [web3.vns.getBlockTransactionCount](#web3vnsgetblocktransactioncount)
         - [Parameters](#parameters-17)
+        - [Returns](#returns-32)
+        - [Example](#example-33) 
+      - [web3.vns.getUncle](#web3vnsgetUncle)
         - [Parameters](#parameters-18)
+        - [Returns](#returns-33)
+        - [Example](#example-34)             
+      - [web3.vns.getTransaction](#web3vnsgettransaction)
+        - [Parameters](#parameters-19)
+        - [Returns](#returns-34)
+        - [Example](#example-35) 
+      - [web3.vns.getTransactionFromBlock](#web3vnsgetTransactionFromBlock)
+        - [Parameters](#parameters-20)
+        - [Returns](#returns-35)
+        - [Example](#example-36)        
+      - [web3.vns.getTransactionReceipt](#web3vnsgetTransactionReceipt)
+        - [Parameters](#parameters-21)
+        - [Returns](#returns-36)
+        - [Example](#example-37)               
+      - [web3.vns.getTransactionCount](#web3vnsgettransactioncount)
+        - [Parameters](#parameters-22)
+        - [Returns](#returns-37)
+        - [Example](#example-38)        
+      - [web3.vns.sendRawTransaction](#web3vnssendrawtransaction)
+        - [Parameters](#parameters-23)
+        - [Returns](#returns-38)
+        - [Example](#example-39)        
+      - [web3.vns.call](#web3vnscall)
+        - [Parameters](#parameters-24)
+        - [Returns](#returns-39)
+        - [Example](#example-40)         
+      - [web3.vns.estimateGas](#web3vnsestimateGas)
+        - [Parameters](#parameters-25)
+        - [Returns](#returns-40)
+        - [Example](#example-41)        
+      - [web3.vns.filter](#web3vnsfilter)
+        - [Parameters](#parameters-26)
+        - [Returns](#returns-41)       
+        - [Example](#example-42)
+      - [web3.vns.contract](#webvnscontract)
+        - [Parameters](#parameters-27)
+        - [Returns](#returns-42)
+        - [Example](#example-43)         
+      - [Contract Methods](#contract-methods)
+        - [Parameters](#parameters-28)
+        - [Returns](#returns-43)
+        - [Example](#example-44)
+      - [Contract Events](#ContractEvents)
+        - [Parameters](#parameters-29)
+        - [Callback return](#callbackreturn)
+        - [Example](#example-45)
+      - [Contract Events](#ContractEvents)
+         - [Parameters](#parameters-30)
+         - [Callback return](#callbackreturn-1)
+         - [Example](#example-46)              
+      - [web3.vns.namereg](#web3vnsnamereg)        
+        
     - [personal](#personal)
         - [personal.newAccount](#personalnewAccount)
              - [Parameters](#parameters-19)
              - [Returns](#returns-16)
-             - [Example](#example-15)
+             - [Example](#example-26)
         - [personal.listAccounts](#personallistAccounts)
         - [personal.getListAccounts](#personalgetListAccounts)
              - [Returns](#returns-17)
-             - [Example](#example-16)
+             - [Example](#example-27)
         - [personal.listWallets](#personallistWallets)
         - [personal.getListWallets](#personalgetListWallets)
              - [Returns](#returns-18)
-             - [Example](#example-17)
+             - [Example](#example-28)
         - [personal.unlockAccount](#personalunlockAccount)
              - [Parameters](#parameters-20)
              - [Returns](#returns-19)
-             - [Example](#example-18)
+             - [Example](#example-29)
         - [personal.lockAccount](#personallockAccount)
              - [Parameters](#parameters-21)
              - [Returns](#returns-20)
-             - [Example](#example-19)
+             - [Example](#example-30)
         - [personal.importRawKey](#personalimportRawKey)
              - [Parameters](#parameters-23)
              - [Returns](#returns-22)
-             - [Example](#example-21)
+             - [Example](#example-31)
         - [personal.sendTransaction](#personalsendTransaction)
              - [Parameters](#parameters-23)
              - [Returns](#returns-22)
-             - [Example](#example-21)
+             - [Example](#example-32)
         
         - [personal.sign](#personalsign)
              - [Parameters](#parameters-24)
              - [Returns](#returns-23)
-             - [Example](#example-22)
+             - [Example](#example-33)
         
         - [personal.signTransaction](#personalsignTransaction)
              - [Parameters](#parameters-25)
              - [Returns](#returns-24)
-             - [Example](#example-23)
+             - [Example](#example-34)
         
         - [personal.ecRecover](#personalecRecover)
              - [Parameters](#parameters-26)
              - [Returns](#returns-25)
-             - [Example](#example-24)
+             - [Example](#example-35)
         
         - [personal.openWallet](#personalopenWallet)
              - [Parameters](#parameters-27)
              - [Returns](#returns-26)
-             - [Example](#example-25) 
+             - [Example](#example-36) 
                                                                                                                                                                      
     - [web3.shh](#web3shh)
-        - [Example](#example-26)
+        - [Example](#example-37)
       - [web3.shh.filter](#web3shhfilter)
         - [Parameters](#parameters-28)
       - [web3.vns.iban.fromAddress](#web3vnsibanfromaddress)
@@ -462,6 +525,21 @@ if(!web3.currentProvider) {web3.setProvider(new web3.providers.HttpProvider("htt
  ```js
 web3.reset();
 ```
+***
+ #### web3.sha3
+     web3.sha3(string [, options])
+ ##### Parameters
+ 1. `String` - The string to hash using the Keccak-256 SHA3 algorithm
+1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
+ ##### Returns
+ `String` - The Keccak-256 SHA3 of the given data.
+ ##### Example
+ ```js
+var hash = web3.sha3("Some string to be hashed");
+console.log(hash); // "0xed973b234cf2238052c9ac87072c71bcf33abc1bbd721018e0cca448ef79b379"
+ var hashOfHash = web3.sha3(hash, {encoding: 'hex'});
+console.log(hashOfHash); // "0x85dd39c91a64167ba20732b228251e67caed1462d4bcf036af88dc6856d0fdcc"
+```
  ***
  #### web3.toHex
      web3.toHex(mixed);
@@ -608,21 +686,6 @@ console.log(value.toString(10)); // '200000000000000000000001'
  ```js
 var isAddress = web3.isAddress("0x8888f1f195afa192cfee860698584c030f4c9db1");
 console.log(isAddress); // true
-```
- ***
- #### web3.sha3
-     web3.sha3(string [, options])
- ##### Parameters
- 1. `String` - The string to hash using the Keccak-256 SHA3 algorithm
-1. `Object` - (optional) Set `encoding` to `hex` if the string to hash is encoded in hex. A leading `0x` will be automatically ignored.
- ##### Returns
- `String` - The Keccak-256 SHA3 of the given data.
- ##### Example
- ```js
-var hash = web3.sha3("Some string to be hashed");
-console.log(hash); // "0xed973b234cf2238052c9ac87072c71bcf33abc1bbd721018e0cca448ef79b379"
- var hashOfHash = web3.sha3(hash, {encoding: 'hex'});
-console.log(hashOfHash); // "0x85dd39c91a64167ba20732b228251e67caed1462d4bcf036af88dc6856d0fdcc"
 ```
  ***
  
