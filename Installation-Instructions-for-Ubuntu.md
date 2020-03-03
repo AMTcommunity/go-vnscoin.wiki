@@ -27,7 +27,6 @@ PATH automatically. The zip file contains the command files and can be used with
     sudo apt-get install python-dev
     sudo apt-get install autotools-dev
     sudo apt-get install libicu-dev
-    sudo apt-get install build-essential
     sudo apt-get install libbz2-dev
     sudo apt-get install libboost-all-dev
 ```

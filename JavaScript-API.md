@@ -1644,7 +1644,7 @@ var code = "603d80600c6000396000f3007c010000000000000000000000000000000000000000
  ***
  #### personal.listWallets
       personal.listWallets  
- ### personal.getListWallets
+ #### personal.getListWallets
       personal.getListWallets
   ##### Returns
   `Aarry` -  The accounts object  array 
