@@ -28,15 +28,15 @@ Change <code>ApiUrl: '//example.net/'</code> in <code>www/config/environment.js<
 
         APP: {
           // API host and port
-          ApiUrl: '//your_backend_server_ip:port/',
+          ApiUrl: '//<your_backend_server_ip:port>/',
     
           // HTTP mining endpoint
-          HttpHost: 'http://your_backend_server_ip',
+          HttpHost: 'http://<your_backend_server_ip>',
           HttpPort: 18888,
     
           // Stratum mining endpoint
-          StratumHost: 'your_backend_server_ip',
-          StratumPort: port,
+          StratumHost: '<your_backend_server_ip>',
+          StratumPort: <port>,
     
           // Fee and payout details,change by yourself
           PoolFee: '5%',
@@ -123,6 +123,8 @@ sudo nginx -t
 sudo nginx -s reload
 ```
 you can see you website at http://frontend_server_ip:port or <your_frontend_domainName>
+
+### Note
 if you website didn't displays normally，and the browser'console show Error: Could not find module intl-format-cache/memoizer imported from intl-format-cache/index.vendor-xxx.js
 you should download 2 js file from [intl-format-cache](https://github.com/formatjs/intl-format-cache/tree/v2.1.0/src).Then
 put es5.js and memoizer.js into src and lib of intl-format-cache module inside node_modules.Then building project again.
