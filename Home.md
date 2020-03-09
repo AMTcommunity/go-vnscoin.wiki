@@ -12,6 +12,7 @@ Main entry points:
 * [JavaScript API](https://github.com/AMTcommunity/go-vnscoin/wiki/JavaScript-API)
 * [Vnschain JSON RPC](https://github.com/AMTcommunity/go-vnscoin/wiki/JSON-RPC)
 * [Private-network](https://github.com/AMTcommunity/go-vnscoin/wiki/Private-network)
+* [Build_poolFrontend](https://github.com/AMTcommunity/go-vnscoin/wiki/Build-PoolFrontend)
 
 Tools:
 * A browser-based compiler and IDE [Remix-IDE-VNS](https://github.com/AMTcommunity/go-vnscoin/wiki/Remix-IDE-VNS)
