@@ -55,10 +55,16 @@ nohup ./gvns --rpc --rpcapi="db,vns,net,web3,personal" --rpcaddr "0.0.0.0"  --da
 see more [Command-Line-Options](https://github.com/AMTcommunity/go-vnscoin/wiki/Command-Line-Options)
 
 ## Open server port
-* Query server firewall status : sudo ufw status
-* Enable server firewall       : sudo ufw enable
-* Turn off server firewall     : sudo ufw disable
-* Open server port             : sudo ufw allow 8585
+#### Query server firewall status :
+        sudo ufw status  
+#### Enable server firewall       : 
+        sudo ufw enable
+#### Turn off server firewall     : 
+        sudo ufw disable
+#### Open server port             : 
+        sudo ufw allow 22
+        sudo ufw allow 8585
+        sudo ufw allow 30322
 
 Note: If it is Alibaba Cloud server, you need to log in to the cloud server with Alibaba account and open port 8585.
 
