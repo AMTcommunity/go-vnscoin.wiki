@@ -13,6 +13,7 @@ Main entry points:
 * [Vnschain JSON RPC](https://github.com/AMTcommunity/go-vnscoin/wiki/JSON-RPC)
 * [Private-network](https://github.com/AMTcommunity/go-vnscoin/wiki/Private-network)
 * [Build_poolFrontend](https://github.com/AMTcommunity/go-vnscoin/wiki/Build-PoolFrontend)
+* [VNS全节点搭建小白文档 ubuntu环境](https://github.com/AMTcommunity/go-vnscoin/wiki/VNS全节点搭建小白文档-ubuntu环境)
 
 Tools:
 * A browser-based compiler and IDE [Remix-IDE-VNS](https://github.com/AMTcommunity/go-vnscoin/wiki/Remix-IDE-VNS)
