@@ -18,4 +18,6 @@ Main entry points:
 Tools:
 * A browser-based compiler and IDE [Remix-IDE-VNS](https://github.com/AMTcommunity/go-vnscoin/wiki/Remix-IDE-VNS)
 * A development environment, testing framework and asset pipeline for Vnscoin[Vns-truffle](https://github.com/AMTcommunity/go-vnscoin/wiki/Vns-Truffle)
+
+
 Sidebar lists all pages.
