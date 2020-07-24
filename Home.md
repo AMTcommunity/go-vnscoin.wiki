@@ -7,7 +7,7 @@ This is the Wiki for the official Vnscoin golang implementation.
 Main entry points:
 * [Installing Vnscoin node](https://github.com/AMTcommunity/go-vnscoin/wiki/Building-Vnscoin)
 * [Developer/Management API](https://github.com/AMTcommunity/go-vnscoin/wiki/Management-APIs)
-* [Command Line Options](https://github.com/AMTcommunity/go-vnscoin/wiki/Command-Line-Options)
+* [Command Line Options](https://github.com/AMTcommunity/go-vnscoin/wiki/Command-Line-Options-V3.1.1)
 * [JavaScript Console](https://github.com/AMTcommunity/go-vnscoin/wiki/JavaScript-Console)
 * [JavaScript API](https://github.com/AMTcommunity/go-vnscoin/wiki/JavaScript-API)
 * [Vnschain JSON RPC](https://github.com/AMTcommunity/go-vnscoin/wiki/JSON-RPC)
