@@ -25,10 +25,12 @@ PATH automatically.
 nohup ./gvns --rpc --rpcapi="db,vns,net,web3,personal" --rpcaddr "0.0.0.0"  --datadir node --syncmode=full  --gcmode=archive &
 
 ```
+    The default cache is 128M. Recommended you adjust the cache size by adding '--cache value' to the startup command according to the server configuration. 
 ##### Parameter Description
     --rpc        Enable the HTTP-RPC server
     --rpcaddr    HTTP-RPC server listening interface (default: "localhost")
     --datadir    Data directory for the databases and keystore
+    --cache      Megabytes of memory allocated to internal caching (min 16MB / database forced) (default: 128)
     
 see more [Command-Line-Options](https://github.com/AMTcommunity/go-vnscoin/wiki/Command-Line-Options)
 

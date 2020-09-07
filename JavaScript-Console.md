@@ -15,7 +15,7 @@ The attach node accepts an endpoint in case the gvns node is running with a non 
 
     $ gvns attach ipc:/some/custom/path
     $ gvns attach http://191.168.1.1:8585
-    $ gvns attach ws://191.168.1.1:8546
+    $ gvns attach ws://191.168.1.1:8586
 
 Note that by default the gvns node doesn't start the http and weboscket service and not all functionality is provided over these interfaces due to security reasons. These defaults can be overridden when the `--rpcapi` and `--wsapi` arguments when the gvns node is started, or with [admin.startRPC](admin_startRPC) and [admin.startWS](admin_startWS).
 
