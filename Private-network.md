@@ -25,12 +25,11 @@ protocol upgrades are immediately available. The `alloc` section pre-funds accou
 {
   "config": {
     "chainId": 2018,
-    "homesteadBlock": 0,
-    "eip150Block": 0,
-    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-    "eip155Block": 0,
-    "eip158Block": 0,
     "byzantiumBlock": 0,
+    "diffAdjustBlock":0,
+    "diffExtBlock":0,
+    "posBlock": 0,
+    "sprForkBlock": 100,
     "vnsash": {},
   },
   "nonce": "0x0",
@@ -60,7 +59,7 @@ $ ./gvns --datadir path/to/custom/data/folder init genesis.json
 Future runs of gvns on this data directory will use the genesis block you have defined.
 
 ```text
-$ ./gvns --datadir path/to/custom/data/folder --networkid 720 --rpc --rpcapi="db,vns,net,web3,personal" --rpcaddr "0.0.0.0" --ws --wsorigins="*" --wsaddr 0.0.0.0
+$ ./gvns --datadir path/to/custom/data/folder --networkid 720 --rpc --rpcapi="db,vns,net,web3,personal" --rpcaddr "0.0.0.0" --ws --wsorigins="*" --wsaddr 0.0.0.0 --syncmode=full  --gcmode=archive
 ```
 
 ## Network Connectivity

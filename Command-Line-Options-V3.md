@@ -15,7 +15,7 @@ USAGE:
    gvns [options] command [command options] [arguments...]
    
 VERSION:
-   3.1.1-stable
+   3.2.0-unstable
    
 COMMANDS:
    account                            Manage accounts
