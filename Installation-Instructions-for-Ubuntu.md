@@ -8,7 +8,7 @@ All versions of Gvns are built and available for download at https://github.com/
 The download page provides an installer as well as a tar.gz file. The installer puts gvns into your
 PATH automatically.
 
-1. Download zip file
+1. Download tar.gz file
 1. Extract gvns-v3.2.0-ubuntu from tar.gz,rename it to gvns
 1. Open a command prompt
 1. cd <path to gvns>
